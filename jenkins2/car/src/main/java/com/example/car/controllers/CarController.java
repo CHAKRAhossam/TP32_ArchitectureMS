@@ -10,12 +10,21 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * REST Controller for Car microservice
+ * Part of Event Sourcing architecture demonstration
+ * @author CHAKRA Hossam
+ */
 @RestController
 @RequestMapping("api/car")
 public class CarController {
     @Autowired
     private CarService carService;
 
+    /**
+     * Retrieve all vehicles from event store
+     * @return Complete list of car responses
+     */
     @GetMapping
     public List<CarResponse> findAll() {
         return carService.findAll();
